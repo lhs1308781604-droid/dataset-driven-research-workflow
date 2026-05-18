@@ -1,0 +1,71 @@
+name: Validate repository structure
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f CITATION.cff
+          test -f CHANGELOG.md
+          test -f CONTRIBUTING.md
+          test -f .gitignore
+          test -f skills/topic-selection/SKILL.md
+          test -f skills/analysis-execution/SKILL.md
+          test -f templates/dataset_capability_card.md
+          test -f templates/opportunity_card.md
+          test -f templates/execution_contract.md
+          test -f examples/public_dataset_metadata_example.md
+
+      - name: Check for private local traces
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          skip = {Path(".github/workflows/validate.yml")}
+          forbidden = ["/" + "Users" + "/", "liu" + "huashuo"]
+          hits = []
+
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path in skip:
+                  continue
+              text = path.read_text(errors="ignore")
+              for marker in forbidden:
+                  if marker in text:
+                      hits.append(f"{path}: contains a private local trace")
+
+          if hits:
+              print("\n".join(hits))
+              raise SystemExit(1)
+          PY
+
+      - name: Check for obvious secret markers
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          skip = {Path(".github/workflows/validate.yml")}
+          pattern = re.compile(r"(api[_-]?key|secret[_-]?key|password|access[_-]?token|private[_-]?key)", re.I)
+          hits = []
+
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path in skip:
+                  continue
+              text = path.read_text(errors="ignore")
+              if pattern.search(text):
+                  hits.append(f"{path}: contains a possible secret marker")
+
+          if hits:
+              print("\n".join(hits))
+              raise SystemExit(1)
+          PY

@@ -1,0 +1,49 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Data and generated artifacts
+data/
+raw_data/
+results/
+outputs/
+logs/
+*.tsv.gz
+*.csv.gz
+*.h5ad
+*.rds
+*.RDS
+*.parquet
+*.feather
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
