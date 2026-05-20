@@ -15,7 +15,7 @@ Contributions are welcome when they improve rigor, portability, or safety.
 - Keep the skills portable Markdown.
 - Do not include private local paths, credentials, patient data, or unreleased project details.
 - Do not add rules that bypass controlled-access, application-only, paid, commercial, or privacy-restricted datasets.
-- Keep topic selection separate from file-level execution unless the handoff contract is explicit.
+- Keep topic selection and file-level execution connected through an explicit execution contract; under mainline convergence, a handoff is not a stopping point when feasible analysis remains.
 - Run the repository validation workflow before submitting.
 
 ## Scientific Standard
@@ -29,4 +29,3 @@ This project should help users avoid overclaiming. New rules should separate:
 - mechanism
 - intervention
 - clinical claims
-

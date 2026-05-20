@@ -4,18 +4,18 @@ OpenClaw users can load the Markdown skills as agent workflow instructions.
 
 ## Recommended Use
 
-1. Load `skills/topic-selection/SKILL.md`.
-2. Run dataset-first opportunity selection.
-3. Produce an execution handoff contract.
-4. Load `skills/analysis-execution/SKILL.md`.
-5. Execute only within the local environment and approval boundaries.
+1. Load `skills/mainline-convergence/SKILL.md` when the user wants a defensible mainline, not just a candidate list.
+2. Let it route between `skills/topic-selection/SKILL.md` and `skills/analysis-execution/SKILL.md`.
+3. Do not stop at metadata, a handoff, or one branch-level Stop/Hold/Pivot when a decision-relevant analysis remains feasible.
+4. Execute only within the local environment and approval boundaries.
 
 ## Minimal Prompt
 
 ```text
-Use the dataset-driven-research-workflow topic-selection skill.
-Start from dataset capability cards and do not propose topics before the scientific-importance gate.
-After convergence, produce an execution handoff contract for analysis-execution.
+Use the dataset-driven-research-workflow mainline-convergence skill.
+Route through topic-selection and analysis-execution as needed.
+If a feasible analysis can change the branch decision, run it instead of stopping at metadata or handoff.
+Continue until Strong mainline found, Dry-validated / wet-lab pending, Continue next, or Project-level archive.
 ```
 
 ## Execution Prompt

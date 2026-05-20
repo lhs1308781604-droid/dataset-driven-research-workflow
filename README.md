@@ -1,13 +1,14 @@
 # Dataset-Driven Research Skills
 
-Dataset-Driven Research Skills is a two-skill workflow for turning open datasets into falsifiable research opportunities and then executing evidence-based analyses with reproducible quality control.
+Dataset-Driven Research Skills is a three-skill workflow for turning open datasets into falsifiable research opportunities, running decision-relevant analyses, and converging toward defensible research mainlines.
 
-中文简介：本项目是一套双 skill 科研工作流。第一步从开放数据中识别可反证、可验证、可交接的研究机会；第二步在真实文件、环境、质控、统计、日志和结果验收层面执行分析。
+中文简介：本项目是一套三 skill 科研工作流。它从开放数据中识别可反证机会，按需执行真实分析，并通过主线收敛控制器避免只停在数据库盘点、局部分析或交接建议。
 
 ## What It Is / 项目简介
 
-This repository provides two complementary agent skills:
+This repository provides three complementary agent skills:
 
+- `mainline-convergence`: a controller that loops topic selection and execution until a real terminal state is reached.
 - `topic-selection`: a dataset-first skill that creates research opportunity cards from open datasets.
 - `analysis-execution`: an execution skill that validates files, checks environments, runs analyses, records logs, and updates claim boundaries.
 
@@ -24,7 +25,8 @@ Research ideas often fail because the story is fixed before the evidence is chec
 5. Convert candidates into claim atoms.
 6. Search support and refutation evidence in parallel.
 7. Let the weakest link define the maximum claim.
-8. Hand off only mature opportunities to execution.
+8. Run or route decision-relevant analysis when it can change the decision.
+9. Hand off only mature opportunities to execution.
 
 核心原则：开放数据不是选题理由，而是机会雷达。真正的科学问题必须由重要现象、领域缺口、可反证主张和证据压力共同定义。
 
@@ -39,6 +41,8 @@ dataset-driven-research-workflow/
 ├── CONTRIBUTING.md
 ├── .github/workflows/validate.yml
 ├── skills/
+│   ├── mainline-convergence/
+│   │   └── SKILL.md
 │   ├── topic-selection/
 │   │   └── SKILL.md
 │   └── analysis-execution/
@@ -56,7 +60,7 @@ This repository is plain Markdown. You can use it in any agent runner that suppo
 通用安装方式：
 
 1. Clone or download this repository.
-2. Point your agent runner to `skills/topic-selection/SKILL.md` and `skills/analysis-execution/SKILL.md`.
+2. Point your agent runner to `skills/mainline-convergence/SKILL.md`, `skills/topic-selection/SKILL.md`, and `skills/analysis-execution/SKILL.md`.
 3. Keep `references/` and `templates/` available in the same repository so the skills can use their contracts.
 
 OpenClaw and Hermes users can start from:
@@ -74,7 +78,16 @@ Topic selection prompt:
 Use the topic-selection skill from dataset-driven-research-workflow.
 First run the dataset capability card stage. Do not propose topics before the dataset capability and scientific-importance gates are complete.
 Exclude controlled-access, commercial, paid, application-only, privacy-restricted, or non-downloadable datasets.
-Return opportunity cards and an execution handoff contract.
+Return opportunity cards and an execution contract.
+```
+
+Mainline convergence prompt:
+
+```text
+Use the mainline-convergence skill from dataset-driven-research-workflow.
+Do not stop at database search, metadata review, a handoff, or one local Stop/Hold/Pivot.
+If a currently feasible analysis would change the branch decision, run it through analysis-execution.
+Continue until Strong mainline found, Dry-validated / wet-lab pending, Continue next because of a hard boundary, or Project-level archive.
 ```
 
 Analysis execution prompt:
@@ -89,7 +102,7 @@ Do not claim completion unless real files, logs, outputs, and claim boundaries w
 
 ## Skill 1: Topic Selection / 选题
 
-`topic-selection` does not execute analyses. It produces evidence-linked opportunity cards and an execution handoff contract.
+`topic-selection` produces evidence-linked opportunity cards and execution contracts. Under `mainline-convergence` or user preauthorization, it should not stop at a handoff when decision-relevant analysis is feasible.
 
 Core outputs:
 
@@ -104,7 +117,7 @@ Core outputs:
 
 ## Skill 2: Analysis Execution / 分析执行
 
-`analysis-execution` receives an execution handoff contract and performs reproducible analysis work.
+`analysis-execution` receives an execution contract and performs reproducible analysis work.
 
 Core outputs:
 
@@ -117,7 +130,22 @@ Core outputs:
 - Analysis Scripts and Logs / 脚本与日志
 - Results Tables and Figures when requested / 结果表与按需图表
 - Claim Boundary Update / 结论边界更新
-- Final Handoff Report / 最终交付报告
+- Concise Handoff / 简洁交接说明
+
+## Skill 3: Mainline Convergence / 主线收敛
+
+`mainline-convergence` coordinates topic selection and execution as one loop. It exists to prevent three common failures:
+
+- stopping after metadata or dataset cards
+- stopping after one correct but partial analysis
+- treating a local `Stop`, `Hold`, `Pivot`, or `Go-to-validation` as project completion
+
+Terminal states:
+
+- `Strong mainline found`
+- `Dry-validated / wet-lab pending`
+- `Continue next`
+- `Project-level archive`
 
 ## Core Concepts / 核心概念
 
@@ -144,7 +172,9 @@ The weakest evidence layer defines the maximum claim. Strong support in one data
 ## Workflow / 工作流
 
 ```text
-topic-selection
+mainline-convergence
+  -> current evidence inventory
+  -> topic-selection
   -> dataset capability card
   -> opportunity object
   -> scientific importance gate
@@ -152,9 +182,8 @@ topic-selection
   -> support/refutation matrix
   -> weakest-link test
   -> opportunity card
-  -> execution handoff contract
-
-analysis-execution
+  -> execution contract
+  -> analysis-execution
   -> environment check
   -> input openability check
   -> metadata and label validation
@@ -162,6 +191,8 @@ analysis-execution
   -> analysis execution
   -> logs and artifacts
   -> claim boundary update
+  -> controller status update
+  -> rescue / pivot / restart if needed
 ```
 
 ## Runner Profiles / Agent 用户说明
