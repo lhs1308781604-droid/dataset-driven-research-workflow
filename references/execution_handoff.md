@@ -1,6 +1,8 @@
-# Execution Handoff
+# Execution Contract
 
-The handoff contract connects topic selection to analysis execution.
+The execution contract connects topic selection to analysis execution.
+
+Under `mainline-convergence`, a handoff is not a stopping point. If controller preauthorization exists and no hard boundary is hit, the contract should immediately route to `analysis-execution`.
 
 ## Required Fields
 
@@ -22,5 +24,6 @@ The handoff contract connects topic selection to analysis execution.
 
 ## Handoff Rule
 
-The topic-selection skill does not validate files or run statistics. The analysis-execution skill must re-check files, labels, dimensions, dependencies, and outputs before accepting a claim.
+The topic-selection skill does not replace analysis execution. The analysis-execution skill must re-check files, labels, dimensions, dependencies, outputs, and decision-relevant analyses before accepting a claim.
 
+`Go-to-validation` is not a completed strong candidate. It means the candidate is worth real validation.

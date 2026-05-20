@@ -19,6 +19,7 @@ jobs:
           test -f CHANGELOG.md
           test -f CONTRIBUTING.md
           test -f .gitignore
+          test -f skills/mainline-convergence/SKILL.md
           test -f skills/topic-selection/SKILL.md
           test -f skills/analysis-execution/SKILL.md
           test -f templates/dataset_capability_card.md

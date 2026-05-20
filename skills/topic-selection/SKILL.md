@@ -1,6 +1,6 @@
 ---
 name: topic-selection
-description: Dataset-driven research topic selection. Use when a user asks for research topic selection, public dataset scouting, opportunity-card generation, innovation triage, topic rescue, manuscript strengthening, or whether a direction is worth validating. This skill creates dataset capability cards, opportunity objects, claim atoms, support/refutation evidence matrices, weakest-link tests, red-team review, and execution handoff contracts. It does not execute analyses.
+description: Dataset-driven research topic selection. Use when a user asks for research topic selection, public dataset scouting, opportunity-card generation, innovation triage, topic rescue, manuscript strengthening, or whether a direction is worth validating. This skill creates dataset capability cards, opportunity objects, claim atoms, support/refutation evidence matrices, weakest-link tests, red-team review, decision-relevant analysis gates, and execution contracts.
 ---
 
 # Topic Selection
@@ -13,12 +13,13 @@ Use this skill to turn open datasets into falsifiable, evidence-linked, executio
 
 ## Hard Boundaries
 
-- This skill does not download large data, run scripts, perform statistics, generate publication figures, or claim file-level validation.
+- This skill does not replace the execution skill, but it must not stop at database cataloging when a decision-relevant analysis is feasible under an active controller or user preauthorization.
+- It must not download large data, run full claim-level manuscript analyses, generate publication figures, or claim file-level validation without an execution contract and the appropriate execution mode.
 - Use only genuinely open and practically usable datasets.
 - Exclude controlled-access, commercial, paid, application-only, privacy-restricted, or non-downloadable datasets as evidence.
 - Do not use dataset size, novelty of technology, or modality richness as a substitute for scientific importance.
 - Do not bypass access controls or infer that unavailable data support a claim.
-- Real execution must be handed off through an execution handoff contract.
+- Real execution must be handed off or routed through an execution contract.
 
 ## Operating Modes
 
@@ -28,7 +29,7 @@ Use this skill to turn open datasets into falsifiable, evidence-linked, executio
 4. `Dataset-first / evidence-first audit`: start from dataset capability and analyzable endpoints before topic claims.
 5. `Novelty-first strengthening`: separate duplicate, QC-only, incremental, and truly useful routes for an existing project.
 6. `Rescue / pivot`: reassess partial results or a weak mainline and decide rescue, pivot, incubate, or stop.
-7. `Execution handoff`: prepare the contract for a downstream analysis executor.
+7. `Execution handoff / embedded analysis request`: prepare the contract for a downstream analysis executor, and under a controller or preauthorization, route immediately instead of stopping at handoff.
 
 Hard route limits unless the user explicitly asks for a deeper run:
 
@@ -53,7 +54,41 @@ Hard route limits unless the user explicitly asks for a deeper run:
 11. Perform collision and red-team review.
 12. Stratify opportunities.
 13. Produce opportunity cards.
-14. Produce an execution handoff contract when ready.
+14. Produce an execution contract when ready.
+
+## Decision-Relevant Empirical Analysis Gate
+
+Topic selection is not finished by finding datasets. Search and analysis have no fixed order. The agent may search, inspect files, run a decisive analysis through `analysis-execution`, update the question, search again, or pivot. The order is chosen by the evidence gap.
+
+Before giving `Go-to-validation`, `Dry-validated / wet-lab pending`, `Validated Go`, strong candidate, or mainline-ready status, ask:
+
+1. Would a currently feasible analysis change whether the branch is Go/Narrow/Pivot/Hold/Stop?
+2. Would it change the mainline name, claim boundary, evidence grade, wet-lab design, or next search direction?
+3. Would skipping it mean the answer is only a database catalog or metadata story?
+
+If any answer is yes, the analysis is mandatory. Route it through `analysis-execution` or return a compact execution contract only when a hard boundary requires user input.
+
+Do not mechanically run every possible analysis. Mandatory means decision-relevant, currently feasible, and cost-reasonable. Decorative analyses are forbidden by default.
+
+Use this ladder:
+
+- `Probe`: real small-scope file/slice analysis with QC; can justify Continue, Narrow, Pivot, or Hold. It normally cannot justify final Stop unless it proves an unrecoverable hard defect such as no usable data, no endpoint, unreadable core files, unjoinable labels, identity substitution, or non-applicable data layer.
+- `Decisive`: decision-changing analysis with defensible method and reproducible outputs; required before a branch becomes a strong candidate when data are available.
+- `Claim`: full claim-level validation for support/rejection or manuscript-facing updates.
+- `Decorative`: analysis or figure that does not change the decision; do not run.
+
+Status ceiling:
+
+- database search only -> at most `Provisional scouting`
+- dataset cards without core file opening -> at most `Data-available candidate`
+- core files opened and dimensions/fields/labels checked, but no decision-relevant analysis -> at most `File-checked candidate`
+- light probe with incomplete QC -> at most `Exploratory candidate`
+- decision-relevant analysis with passed QC -> may become `Strong candidate`, `Go-to-validation`, `Dry-validated / wet-lab pending`, or `Validated Go` depending on evidence grade and claim level
+- missing mandatory analysis while claiming strong status -> `Non-compliant claim`
+
+Use publication-grade error prevention, not publication-grade full engineering. Real inputs, scripts, QC, statistics, and minimal reproducible traces are required. Full reports, full figures, complex models, and large table sets are not required unless they change the decision.
+
+When running under `mainline-convergence`, a correct partial analysis such as transcript identity audit is not a terminal state. If it only renames, narrows, or weakens a branch, return the decision drivers to the controller and continue.
 
 ## Dataset Capability Card
 
@@ -217,11 +252,11 @@ Each opportunity card should include:
 - execution readiness
 - next minimal validation
 
-## Execution Handoff
+## Execution Contract
 
-When an opportunity reaches `Go-to-validation`, produce a handoff contract instead of running analysis.
+When an opportunity reaches `Go-to-validation`, produce an execution contract. Under `mainline-convergence` or user preauthorization, the contract is not a stopping point; proceed into `analysis-execution` unless a hard boundary is hit.
 
-The handoff must include:
+The contract must include:
 
 - selected opportunity card
 - execution question
@@ -239,6 +274,8 @@ The handoff must include:
 - figure policy
 - claim boundary before execution
 
+`Go-to-validation` is not a strong-candidate completion state. It must not be assigned if a currently feasible decision-relevant analysis remains unrun.
+
 ## Final Output Shape
 
 For concise reports, include:
@@ -253,4 +290,3 @@ For concise reports, include:
 - opportunity cards
 - execution handoff contract when ready
 - rejected or downgraded directions
-

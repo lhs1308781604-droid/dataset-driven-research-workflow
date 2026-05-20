@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 - 2026-05-20
+
+- Added `mainline-convergence` as a controller skill for dataset search, topic selection, execution, rescue, pivot, and project-level terminal states.
+- Added decision-relevant empirical analysis gates so metadata, paper summaries, dataset cards, and handoff contracts cannot be presented as strong candidates when feasible analysis remains.
+- Tightened `Go-to-validation`, `Dry-validated / wet-lab pending`, and `Validated Go` status boundaries.
+- Added embedded topic-selection analysis mode to `analysis-execution`, including data-layer minimums and artifact ceilings.
+- Added regression guidance for correct partial analyses that must return to the controller instead of ending the run.
+
 ## 0.1.3 - 2026-05-18
 
 - Updated `analysis-execution` to use risk-adaptive `Discovery`, `Exploratory`, and `Claim` modes.
